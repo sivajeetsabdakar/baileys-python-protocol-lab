@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baileys-python-test"
+version = "0.1.0"
+description = "Capability spike for a native Python Baileys-equivalent WhatsApp Web client."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiohttp",
+    "cryptography",
+    "grpcio-tools",
+    "protobuf",
+    "qrcode[pil]",
+    "signal-protocol",
+    "websockets",
+    "xeddsa",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+baileys_python_test = ["generated/*.json", "generated/*.proto"]
